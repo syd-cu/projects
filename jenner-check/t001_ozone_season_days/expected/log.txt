@@ -1,0 +1,534 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* mock input files standing in for the project's metvars.csv / ozone.csv */
+5          filename metvars temp;
+6          filename ozone temp;
+7          data _null_;
+8          	file metvars;
+9          	put 'date,usaf,wban,midday_spd,midday_rh,maxF,stagIndex,cbsa_code,cbsa_short,met_station,latitude,longitude';
+10         	put '04/15/2015,722196,13874,4,55,80,1,12060,Atlanta,ATL station,33.7,-84.4';
+11         	put '05/20/2015,722196,13874,3,53,94,5,12060,Atlanta,ATL station,33.7,-84.4';
+12         	put '07/04/2015,722196,13874,4,32,92,1,12060,Atlanta,ATL station,33.7,-84.4';
+13         	put '09/10/2015,722196,13874,3,45,86,1,12060,Atlanta,ATL station,33.7,-84.4';
+14         	put '10/05/2015,722196,13874,3,66,87,1,12060,Atlanta,ATL station,33.7,-84.4';
+15         	put '04/15/2015,722190,13874,3,66,97,5,19740,Denver,DEN station,39.7,-105.0';
+16         	put '05/20/2015,722190,13874,4,32,63,5,19740,Denver,DEN station,39.7,-105.0';
+17         	put '07/04/2015,722190,13874,5,56,68,2,19740,Denver,DEN station,39.7,-105.0';
+18         	put '09/10/2015,722190,13874,7,49,67,5,19740,Denver,DEN station,39.7,-105.0';
+19         	put '10/05/2015,722190,13874,3,67,71,5,19740,Denver,DEN station,39.7,-105.0';
+20         	put '04/15/2015,722195,13874,5,36,72,5,14460,Boston,BOS station,42.4,-71.0';
+21         	put '05/20/2015,722195,13874,7,33,64,5,14460,Boston,BOS station,42.4,-71.0';
+22         	put '07/04/2015,722195,13874,8,64,91,4,14460,Boston,BOS station,42.4,-71.0';
+23         	put '09/10/2015,722195,13874,6,67,80,4,14460,Boston,BOS station,42.4,-71.0';
+24         	put '10/05/2015,722195,13874,4,80,79,2,14460,Boston,BOS station,42.4,-71.0';
+25         	put '04/15/2016,722196,13874,3,66,75,3,12060,Atlanta,ATL station,33.7,-84.4';
+26         	put '05/20/2016,722196,13874,5,76,91,4,12060,Atlanta,ATL station,33.7,-84.4';
+27         	put '07/04/2016,722196,13874,3,37,98,5,12060,Atlanta,ATL station,33.7,-84.4';
+28         	put '09/10/2016,722196,13874,9,51,70,2,12060,Atlanta,ATL station,33.7,-84.4';
+29         	put '10/05/2016,722196,13874,3,72,86,1,12060,Atlanta,ATL station,33.7,-84.4';
+30         	put '04/15/2016,722190,13874,7,80,95,3,19740,Denver,DEN station,39.7,-105.0';
+31         	put '05/20/2016,722190,13874,7,61,82,5,19740,Denver,DEN station,39.7,-105.0';
+32         	put '07/04/2016,722190,13874,3,35,89,3,19740,Denver,DEN station,39.7,-105.0';
+33         	put '09/10/2016,722190,13874,3,76,64,3,19740,Denver,DEN station,39.7,-105.0';
+34         	put '10/05/2016,722190,13874,8,58,96,3,19740,Denver,DEN station,39.7,-105.0';
+35         	put '04/15/2016,722195,13874,8,52,84,1,14460,Boston,BOS station,42.4,-71.0';
+36         	put '05/20/2016,722195,13874,4,69,82,1,14460,Boston,BOS station,42.4,-71.0';
+37         	put '07/04/2016,722195,13874,4,79,63,3,14460,Boston,BOS station,42.4,-71.0';
+38         	put '09/10/2016,722195,13874,6,55,75,4,14460,Boston,BOS station,42.4,-71.0';
+39         	put '10/05/2016,722195,13874,6,55,70,5,14460,Boston,BOS station,42.4,-71.0';
+40         run;
+NOTE: Writing to fileref metvars (/tmp/work/r_8b4dad7ebe2f45e38dec7ab911d91066/work/fbd47f38-9af6-48bb-b26c-8934a353eda3/jenner_temp_METVARS_8292d51aa118458e97b9c5c22e69ab9c.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+41         data _null_;
+42         	file ozone;
+43         	put 'date,cbsa_code,cbsa_name,aqi,ozone';
+44         	put '04/15/2015,12060,Atlanta-metro,58,0.045';
+45         	put '05/20/2015,12060,Atlanta-metro,58,0.045';
+46         	put '07/04/2015,12060,Atlanta-metro,96,0.074';
+47         	put '09/10/2015,12060,Atlanta-metro,106,0.082';
+48         	put '10/05/2015,12060,Atlanta-metro,67,0.052';
+49         	put '04/15/2015,19740,Denver-metro,96,0.074';
+50         	put '05/20/2015,19740,Denver-metro,118,0.091';
+51         	put '07/04/2015,19740,Denver-metro,106,0.082';
+52         	put '09/10/2015,19740,Denver-metro,118,0.091';
+53         	put '10/05/2015,19740,Denver-metro,88,0.068';
+54         	put '04/15/2015,14460,Boston-metro,88,0.068';
+55         	put '05/20/2015,14460,Boston-metro,67,0.052';
+56         	put '07/04/2015,14460,Boston-metro,118,0.091';
+57         	put '09/10/2015,14460,Boston-metro,79,0.061';
+58         	put '10/05/2015,14460,Boston-metro,88,0.068';
+59         	put '04/15/2016,12060,Atlanta-metro,106,0.082';
+60         	put '05/20/2016,12060,Atlanta-metro,79,0.061';
+61         	put '07/04/2016,12060,Atlanta-metro,96,0.074';
+62         	put '09/10/2016,12060,Atlanta-metro,96,0.074';
+63         	put '10/05/2016,12060,Atlanta-metro,118,0.091';
+64         	put '04/15/2016,19740,Denver-metro,79,0.061';
+65         	put '05/20/2016,19740,Denver-metro,118,0.091';
+66         	put '07/04/2016,19740,Denver-metro,96,0.074';
+67         	put '09/10/2016,19740,Denver-metro,88,0.068';
+68         	put '10/05/2016,19740,Denver-metro,88,0.068';
+69         	put '04/15/2016,14460,Boston-metro,96,0.074';
+70         	put '05/20/2016,14460,Boston-metro,96,0.074';
+71         	put '07/04/2016,14460,Boston-metro,67,0.052';
+72         	put '09/10/2016,14460,Boston-metro,58,0.045';
+73         	put '10/05/2016,14460,Boston-metro,79,0.061';
+74         run;
+NOTE: Writing to fileref ozone (/tmp/work/r_8b4dad7ebe2f45e38dec7ab911d91066/work/fbd47f38-9af6-48bb-b26c-8934a353eda3/jenner_temp_OZONE_aab089cb938748238ba8eb9e9a401aad.tmp)
+
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+75         libname ST491 '.';
+NOTE: Libref ST491 was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_8b4dad7ebe2f45e38dec7ab911d91066
+76         options ls=160 nocenter;
+NOTE: Option LS changed to 160.
+77         footnote;
+78         /******************************************************************************************
+79         Code to read in and manipulate the data sets and produce new variables used in the analysis
+80         ******************************************************************************************/
+81
+82         *To read in the meteorological data from the provided metvar.csv file;
+83         data ST491.meteor;
+84         	infile metvars dsd missover firstobs = 2;
+85         	input 	date		:	mmddyy10.
+86         			usaf
+87         			wban
+88         			midday_spd
+89         			midday_rh
+90         			maxF
+91         			stagIndex	:	14.
+92         			cbsa_code	:	5.
+93         			cbsa_short	:	$20.
+94         			met_station :	$30.
+95         			latitude
+96         			longitude;
+97         	format date mmddyy10.;
+98
+99         	/*Create variables to represent the year as a seperate variable from the date, and the actual day of the year 1-365 or 366 on leap years
+100        	I didn't use an algorithm to determine leap years since theres only 7 I hard coded them. Drops the temporary variables
+101        	I use to find the actual day 1-365*/
+102        	actualYear = year(date) -1989;
+103        	year = year(date);
+104        	month = month(date);
+105        	day_of_month = day(date);
+106        	length actualDay 8;
+107
+108        	if year in (1992,1996,2000,2004,2008,2012,2016) then do;
+109        		select (month);
+110        			when (1) day_to_add = 0;
+111        			when (2) day_to_add = 31;
+112        			when (3) day_to_add = 60;
+113        			when (4) day_to_add = 91;
+114        			when (5) day_to_add = 121;
+115        			when (6) day_to_add = 152;
+116        			when (7) day_to_add = 182;
+117        			when (8) day_to_add = 213;
+118        			when (9) day_to_add = 244;
+119        			when (10) day_to_add = 274;
+120        			when (11) day_to_add = 305;
+121        			when (12) day_to_add = 335;
+122        			otherwise;
+123        		end;
+124        	end;
+125
+126        	else do;
+127        		select (month);
+128        			when (1) day_to_add = 0;
+129        			when (2) day_to_add = 31;
+130        			when (3) day_to_add = 59;
+131        			when (4) day_to_add = 90;
+132        			when (5) day_to_add = 120;
+133        			when (6) day_to_add = 151;
+134        			when (7) day_to_add = 181;
+135        			when (8) day_to_add = 212;
+136        			when (9) day_to_add = 243;
+137        			when (10) day_to_add = 273;
+138        			when (11) day_to_add = 304;
+139        			when (12) day_to_add = 334;
+140        			otherwise;
+141        		end;
+142        	end;
+143        	actualDay = day_to_add + day_of_month;
+144        	drop month day_of_month day_to_add;
+145        run;
+NOTE: Reading from fileref metvars (work/fbd47f38-9af6-48bb-b26c-8934a353eda3/jenner_temp_METVARS_8292d51aa118458e97b9c5c22e69ab9c.tmp)
+
+NOTE: 30 records were read from the infile METVARS.
+NOTE: The data set ST491.METEOR has 30 observations and 15 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+146
+147
+148
+149        *To read in the ozone data from the provided ozone.csv file;
+150        data ST491.ozone;
+151        	infile ozone dsd missover firstobs = 2;
+152        	input 	date		:	mmddyy10.
+153        			cbsa_code	:	5.
+154        			cbsa_name	:	$40.
+155        			aqi
+156        			ozone;
+157        	ozonePpb = ozone *1000;
+158        	actualYear = year(date) -1989;
+159        	length cbsa_short $ 20;
+160
+161        	/*add the cbsa_short to the ozone data set since merging the ozone dataset with the meteorlogical data set can produce observations in which there was not
+162        	a record in the meteorological data set and the observation will be missing the cbsa_short which is used extensively for grouping */
+163        	select(cbsa_code);
+164        		when(12060) cbsa_short = "Atlanta";
+165        		when(12580) cbsa_short = "Baltimore";
+166        		when(14460) cbsa_short = "Boston";
+167        		when(16740) cbsa_short = "Charlotte";
+168        		when(16980) cbsa_short = "Chicago";
+169        		when(17140) cbsa_short = "Cincinnati";
+170        		when(17460) cbsa_short = "Cleveland";
+171        		when(18140) cbsa_short = "Columbus";
+172        		when(19100) cbsa_short = "Dallas";
+173        		when(19740) cbsa_short = "Denver";
+174        		when(19820) cbsa_short = "Detroit";
+175        		when(26420) cbsa_short = "Houston";
+176        		when(26900) cbsa_short = "Indianapolis";
+177        		when(28140) cbsa_short = "Kansas City";
+178        		when(29820) cbsa_short = "Las Vegas";
+179        		when(31080) cbsa_short = "Los Angeles";
+180        		when(32820) cbsa_short = "Memphis";
+181        		when(33100) cbsa_short = "Miami";
+182        		when(33460) cbsa_short = "Minneapolis";
+183        		when(34980) cbsa_short = "Nashville";
+184        		when(35380) cbsa_short = "New Orleans";
+185        		when(35620) cbsa_short = "New York";
+186        		when(36740) cbsa_short = "Orlando";
+187        		when(37980) cbsa_short = "Philadelphia";
+188        		when(38060) cbsa_short = "Phoenix";
+189        		when(38300) cbsa_short = "Pittsburgh";
+190        		when(38900) cbsa_short = "Portland";
+191        		when(40900) cbsa_short = "Sacramento";
+192        		when(41620) cbsa_short = "Salt Lake City";
+193        		when(41740) cbsa_short = "San Diego";
+194        		when(41860) cbsa_short = "San Francisco";
+195        		when(42660) cbsa_short = "Seattle";
+196        		when(41180) cbsa_short = "St. Louis";
+197        		when(45300) cbsa_short = "Tampa";
+198        		when(47900) cbsa_short = "Washington";
+199
+200        	end;
+201        	drop ozone;
+202        	format date mmddyy10.;
+203
+204        	/*Create variables to represent the year as a seperate variable from the date, and the actual day of the year 1-365 or 366 on leap years
+205        	I didn't use an algorithm to determine leap years since theres only 7 I hard coded them. Drops the temporary variables
+206        	I use to find the actual day 1-365*/
+207        	year = year(date);
+208        	month = month(date);
+209        	day_of_month = day(date);
+210        	length actualDay 8;
+211
+212        	if year in (1992,1996,2000,2004,2008,2012,2016) then do;
+213        		select (month);
+214        			when (1) day_to_add = 0;
+215        			when (2) day_to_add = 31;
+216        			when (3) day_to_add = 60;
+217        			when (4) day_to_add = 91;
+218        			when (5) day_to_add = 121;
+219        			when (6) day_to_add = 152;
+220        			when (7) day_to_add = 182;
+221        			when (8) day_to_add = 213;
+222        			when (9) day_to_add = 244;
+223        			when (10) day_to_add = 274;
+224        			when (11) day_to_add = 305;
+225        			when (12) day_to_add = 335;
+226        			otherwise;
+227        		end;
+228        	end;
+229
+230        	else do;
+231        		select (month);
+232        			when (1) day_to_add = 0;
+233        			when (2) day_to_add = 31;
+234        			when (3) day_to_add = 59;
+235        			when (4) day_to_add = 90;
+236        			when (5) day_to_add = 120;
+237        			when (6) day_to_add = 151;
+238        			when (7) day_to_add = 181;
+239        			when (8) day_to_add = 212;
+240        			when (9) day_to_add = 243;
+241        			when (10) day_to_add = 273;
+242        			when (11) day_to_add = 304;
+243        			when (12) day_to_add = 334;
+244        			otherwise;
+245        		end;
+246        	end;
+247        	actualDay = day_to_add + day_of_month;
+248        	drop month day_of_month day_to_add;
+249        run;
+NOTE: Reading from fileref ozone (work/fbd47f38-9af6-48bb-b26c-8934a353eda3/jenner_temp_OZONE_aab089cb938748238ba8eb9e9a401aad.tmp)
+
+NOTE: 30 records were read from the infile OZONE.
+NOTE: The data set ST491.OZONE has 30 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+250
+251
+252
+253
+254        /*Sort the data sets by the variables to merge on the date and cbsa_code combined
+255        	make a unique primary key that is used to merge on. */
+256        proc sort data = ST491.meteor;
+257        	by date cbsa_code;
+258        run;
+NOTE: There were 30 observations read from the data set ST491.METEOR.
+NOTE: The data set ST491.METEOR has 30 observations and 15 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.01 seconds
+      
+
+259        proc sort data = ST491.ozone;
+260        	by date cbsa_code;
+261        run;
+NOTE: There were 30 observations read from the data set ST491.OZONE.
+NOTE: The data set ST491.OZONE has 30 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+262
+263        *Merge the data into a dataset named complete_ozone that is used in answering question 1 and 2;
+264        data ST491.complete_ozone;
+265        	merge ST491.meteor
+266        		  ST491.ozone	(in = inOzone);
+267        	by date cbsa_code;
+268        	if inOzone = 1;
+269
+270        	select(cbsa_code);
+271        		when(14460,35620,37980,12580,47900,16740,12060) region = 1;
+272        		when(33460,28140,41180,32820,16980,26900,34980,17140,18140,17460,19820,38300) region = 2;
+273        		when(19100,26420,35380,36740,45300,33100) region = 3;
+274        		when(19740,41620) region = 4;
+275        		when(41860,40900,29820,31080,41740,38060) region = 5;
+276        		when(42660,38900) region = 6;
+277        	end;
+278        	drop usaf wban met_station cbsa_name midday_spd midday_rh;
+279        run;
+
+NOTE: There were 30 observations read from the data set ST491.METEOR.
+NOTE: There were 30 observations read from the data set ST491.OZONE.
+NOTE: The data set ST491.COMPLETE_OZONE has 30 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+280
+281        *Merge the data into a dataset named complete_temp for use in answering question 3;
+282        data ST491.complete_temp;
+283        	merge ST491.meteor 	(in = inMeteor)
+284        		  ST491.ozone	(in = inOzone);
+285        	by date cbsa_code;
+286        	if inMeteor = 1 & inOzone = 1;
+287
+288        	select(cbsa_code);
+289        		when(14460,35620,37980,12580,47900,16740,12060) region = 1;
+290        		when(33460,28140,41180,32820,16980,26900,34980,17140,18140,17460,19820,38300) region = 2;
+291        		when(19100,26420,35380,36740,45300,33100) region = 3;
+292        		when(19740,41620) region = 4;
+293        		when(41860,40900,29820,31080,41740,38060) region = 5;
+294        		when(42660,38900) region = 6;
+295        	end;
+296        	drop usaf wban met_station cbsa_name midday_spd midday_rh;
+297        run;
+
+NOTE: There were 30 observations read from the data set ST491.METEOR.
+NOTE: There were 30 observations read from the data set ST491.OZONE.
+NOTE: The data set ST491.COMPLETE_TEMP has 30 observations and 13 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+298
+299
+300
+301
+302
+303
+304
+305
+306
+307
+308
+309        /*sort by cbsa_code in increasing order in order to find the first high ozone day*/
+310        proc sort data = ST491.complete_ozone;
+311        	by cbsa_code date;
+312        run;
+NOTE: There were 30 observations read from the data set ST491.COMPLETE_OZONE.
+NOTE: The data set ST491.COMPLETE_OZONE has 30 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+313
+314        /*Code finds the beginning high-ozone day for each year in each city and stores in dataset find_beginning_day*/
+315        data ST491.find_beginning_day (rename=(ozonePpb = begOzoneValue));
+316        	set ST491.complete_ozone;
+317        		by  cbsa_code year ;
+318        		retain found 1;
+319
+320        		if first.year then found = 0;
+321
+322        		if found = 0  then do;
+323        			if ozonePpb gt 70  then do;
+324        				beginningDay = actualDay;
+325        				found = 1;
+326        				output;
+327        			end;
+328        		end;
+329        	drop found date maxF stagIndex aqi actualDay;
+330        run;
+
+NOTE: There were 30 observations read from the data set ST491.COMPLETE_OZONE.
+NOTE: The data set ST491.FIND_BEGINNING_DAY has 6 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+331
+332
+333
+334
+335        /*sorts the complete dataset by descending order to find the end high ozone day*/
+336        proc sort data = ST491.complete_ozone;
+337        	by cbsa_code descending date;
+338        run;
+NOTE: There were 30 observations read from the data set ST491.COMPLETE_OZONE.
+NOTE: The data set ST491.COMPLETE_OZONE has 30 observations and 13 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+339
+340        /*Code finds the end high-ozone day for each year in each city and stores in dataset find_end_day uses the reverse sorted data*/
+341        data ST491.find_end_day (rename=(ozonePpb = endOzoneValue));
+342        	set ST491.complete_ozone;
+343        		by  cbsa_code descending year ;
+344        		retain found 1;
+345
+346        		if first.year then found = 0;
+347
+348        		if found eq 0  then do;
+349        			if ozonePpb gt 70  then do;
+350        				endDay = actualDay;
+351        				found = 1;
+352        				output;
+353        			end;
+354        		end;
+355        	drop found date maxF stagIndex aqi actualDay;
+356        run;
+
+NOTE: There were 30 observations read from the data set ST491.COMPLETE_OZONE.
+NOTE: The data set ST491.FIND_END_DAY has 6 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+357
+358
+359
+360
+361        /******************************************************************************************************
+362        The following merges the datasets containing the beginning and end days of the ozone seasons
+363        into one data set for analysis in 1st question and determines the interval of the ozone season
+364        for analysis in the 2nd question.
+365        ******************************************************************************************************/
+366        proc sort data = ST491.find_beginning_day;
+367        	by cbsa_code year;
+368        run;
+NOTE: There were 6 observations read from the data set ST491.FIND_BEGINNING_DAY.
+NOTE: The data set ST491.FIND_BEGINNING_DAY has 6 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+369
+370        proc sort data = ST491.find_end_day;
+371        	by cbsa_code year;
+372        run;
+NOTE: There were 6 observations read from the data set ST491.FIND_END_DAY.
+NOTE: The data set ST491.FIND_END_DAY has 6 observations and 9 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+373
+374        data ST491.interval_data;
+375        	merge ST491.find_beginning_day ST491.find_end_day;
+376        	by cbsa_code year;
+377        	interval = endDay - beginningDay;
+378        run;
+
+NOTE: There were 6 observations read from the data set ST491.FIND_BEGINNING_DAY.
+NOTE: There were 6 observations read from the data set ST491.FIND_END_DAY.
+NOTE: The data set ST491.INTERVAL_DATA has 6 observations and 12 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+379        /*Create variables that will be used when model building to the interval_data dataset */
+380        Data ST491.interval_data;
+381        	set ST491.interval_data;
+382        	actualYearT = (actualYear-14)/13;  *Actual year ranges from 1-26 representing 1990-2016, this is transformed to be between (-1,1) for use in the quadratic model;
+383        	actualYearT2 = actualYearT * actualYearT;
+384        	negExpActualYear = exp(-(actualYear-14)/13); *The actual year is transformed to be between (-1,1) before using the exp function to reduce the size of values used in the function;
+385        	expActualYear = exp((actualYear-14)/13);
+386        	logBegDay = log(beginningDay);
+387        	logEndDay = log(endDay);
+388        	logActualYear = log(actualYear);
+389        	begDay2 = beginningDay * beginningDay;
+390        	endDay2 = endDay * endDay;
+391        	begDayRt = sqrt(beginningDay);
+392        	endDayRt = sqrt(endDay);
+393
+394        run;
+
+NOTE: There were 6 observations read from the data set ST491.INTERVAL_DATA.
+NOTE: The data set ST491.INTERVAL_DATA has 6 observations and 23 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+395
+396        *Check the correlation between the transformed actual year and its square for multicolinearity in the variables that will be used in a quadratice model;
+397        proc corr data = St491.interval_data;
+398        	var actualYearT actualYearT2;
+399        run;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

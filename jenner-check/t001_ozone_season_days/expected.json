@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-12-15T07:10:20.278742Z",
+  "_captured_run_id": "r_8b4dad7ebe2f45e38dec7ab911d91066",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ST491.METEOR has 30 observations and 15 variables.",
+    "NOTE: The data set ST491.COMPLETE_OZONE has 30 observations and 13 variables.",
+    "NOTE: The data set ST491.FIND_BEGINNING_DAY has 6 observations and 9 variables.",
+    "NOTE: The data set ST491.INTERVAL_DATA has 6 observations and 12 variables."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
